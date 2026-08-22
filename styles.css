@@ -184,6 +184,47 @@ img { display: block; max-width: 100%; }
 }
 .photo-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
+/* ============ INTRO VIDEO ============ */
+.intro-video { margin-top: 84px; }
+
+.video-head { text-align: center; margin-bottom: 28px; }
+.video-head h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+
+/* Gold gradient border via padding + layered background */
+.video-frame {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3px;
+  border-radius: 22px;
+  background: linear-gradient(140deg, var(--accent), rgba(232, 176, 75, 0.25) 45%, rgba(232, 176, 75, 0.55));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(232, 176, 75, 0.18);
+}
+/* Soft glow behind the frame */
+.video-frame::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 34px;
+  background: radial-gradient(ellipse at center, rgba(232, 176, 75, 0.16), transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 19px;
+  background: #000;
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .intro-video { margin-top: 56px; }
+  .video-frame { padding: 2px; border-radius: 16px; }
+  .video-frame video { border-radius: 14px; }
+}
+
 /* ============ METRICS ============ */
 .metrics {
   border-top: 1px solid var(--line-soft);
@@ -339,7 +380,9 @@ img { display: block; max-width: 100%; }
   color: var(--accent);
   font-weight: 700;
 }
-.about-edu { font-size: 0.9rem; margin-top: 26px !important; padding-top: 20px; border-top: 1px solid var(--line-soft); }
+.about-tools { font-size: 0.9rem; margin-top: 24px !important; }
+.about-tools strong { color: var(--text); }
+.about-edu { font-size: 0.9rem; margin-top: 20px !important; padding-top: 20px; border-top: 1px solid var(--line-soft); }
 .about-edu strong { color: var(--text); }
 
 /* ============ EXPERIENCE ============ */
@@ -355,8 +398,15 @@ img { display: block; max-width: 100%; }
 .timeline-meta { display: flex; flex-direction: column; gap: 4px; }
 .timeline-period { font-family: var(--font-head); font-size: 1.05rem; color: var(--accent); }
 .timeline-loc { color: var(--text-dim); font-size: 0.85rem; }
-.timeline-body h3 { margin-bottom: 8px; }
+.timeline-body h3 { margin-bottom: 6px; }
 .timeline-body > p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 14px; }
+.timeline-client {
+  font-size: 0.82rem !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent) !important;
+  margin-bottom: 10px !important;
+}
 .timeline-body ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .timeline-body ul li {
   padding-left: 20px;
@@ -429,16 +479,17 @@ img { display: block; max-width: 100%; }
 }
 
 /* ============ REVEAL ANIMATION ============ */
-.reveal {
+/* Scoped to .js so content stays visible if JavaScript never runs. */
+.js .reveal {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.reveal.visible { opacity: 1; transform: none; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 /* ============ RESPONSIVE ============ */
