@@ -15,22 +15,25 @@ navLinks.querySelectorAll("a").forEach((a) =>
   a.addEventListener("click", () => navLinks.classList.remove("open"))
 );
 
-// Active nav link on scroll
-const sections = ["projects", "about", "experience", "insights", "contact"]
+// Active nav link on scroll. Only runs on the single-page home layout —
+// article pages have no in-page sections and keep their own active link.
+const sections = ["projects", "playbook", "about", "experience", "insights", "contact"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
 const linkFor = (id) => navLinks.querySelector(`a[href="#${id}"]`);
 
-window.addEventListener("scroll", () => {
-  let current = "top";
-  for (const sec of sections) {
-    if (window.scrollY >= sec.offsetTop - 140) current = sec.id;
-  }
-  navLinks.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
-  const active = linkFor(current);
-  if (active) active.classList.add("active");
-}, { passive: true });
+if (sections.length) {
+  window.addEventListener("scroll", () => {
+    let current = "top";
+    for (const sec of sections) {
+      if (window.scrollY >= sec.offsetTop - 140) current = sec.id;
+    }
+    navLinks.querySelectorAll("a").forEach((a) => a.classList.remove("active"));
+    const active = linkFor(current);
+    if (active) active.classList.add("active");
+  }, { passive: true });
+}
 
 // Reveal on scroll
 const revealObserver = new IntersectionObserver(

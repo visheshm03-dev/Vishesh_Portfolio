@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop Scrolling Job Boards — Vishesh Mahadik</title>
+  <meta name="description" content="How to point Claude at company career pages instead of job boards. A two-minute setup, one prompt, and a single table of live roles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1220'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23e8b04b' font-family='Georgia'>VM</text></svg>" />
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">VM</span>
+        <span class="brand-text">
+          <strong>Vishesh Mahadik</strong>
+          <small>Program &amp; Project Manager</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#playbook" class="active">AI Playbook</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="article-wrap">
+        <a class="back-link" href="../index.html#playbook">← All playbooks</a>
+        <h1>Stop Scrolling Job Boards</h1>
+        <p class="article-standfirst">
+          How to point Claude at company career pages instead. A two-minute setup, then one prompt.
+          Free.
+        </p>
+        <div class="article-meta">
+          <span class="playbook-tag">Job search</span>
+          <span>9 min read</span>
+          <span>·</span>
+          <span>Setup time: 2 minutes</span>
+          <span>·</span>
+          <span>No credit card</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-wrap">
+
+        <p class="article-lead">
+          Job boards are crowded. A single posting draws thousands of applicants, and a good share
+          of what you scroll past is reposted, stale, or already filled.
+        </p>
+
+        <p>
+          Meanwhile the roles are published first on company career pages. The catch is that there
+          are hundreds of those pages, most are JavaScript applications that search engines index
+          badly, and nobody has time to open them one at a time.
+        </p>
+        <p>
+          This guide shows how to connect a tool called <strong>Firecrawl</strong> to Claude so it
+          can read those career pages for you and return a single table you can act on. The worked
+          example below searches Project Manager roles across the UAE — the same setup works for any
+          role in any market.
+        </p>
+
+        <h2>What Firecrawl actually does</h2>
+        <p>
+          Firecrawl reads websites for AI. It opens pages in browsers running on its own servers,
+          not on your laptop, and pulls out the useful text, links, and data.
+        </p>
+        <p>
+          This matters because Claude's built-in search reads a page or two and stops. With
+          Firecrawl connected, Claude can work through a list of career portals and collect
+          everything you asked for.
+        </p>
+        <div class="callout">
+          <p>
+            <strong>The account is free.</strong> No card. You get 1,000 credits a month, where one
+            credit is roughly one page read — far more than a daily job search needs.
+          </p>
+        </div>
+
+        <h2>What you need</h2>
+        <ul>
+          <li>A free <strong>Firecrawl</strong> account. Takes a minute.</li>
+          <li><strong>Claude</strong>, on any plan. Free accounts get one custom connector slot, which is all this needs.</li>
+          <li>Two minutes.</li>
+        </ul>
+
+        <h2>Step 1 — Create the Firecrawl account</h2>
+        <ol class="steps">
+          <li>
+            <strong>Sign up</strong>
+            Go to firecrawl.dev and click Sign Up. Continue with Google — no credit card is requested.
+          </li>
+          <li>
+            <strong>That's it</strong>
+            You land on the dashboard. If a wizard opens asking about API keys and terminal commands, close it. You do not need an API key for this.
+          </li>
+        </ol>
+
+        <h2>Step 2 — Connect Firecrawl to Claude</h2>
+        <ol class="steps">
+          <li>
+            <strong>Open Claude settings</strong>
+            On web or desktop, go to Settings → Connectors → Add custom connector.
+          </li>
+          <li>
+            <strong>Name it and paste the URL</strong>
+            Call it Firecrawl and use the URL below. Leave the OAuth Client ID and Client Secret fields blank, then click Add.
+          </li>
+          <li>
+            <strong>Approve access</strong>
+            A Firecrawl page opens. Sign in with the account from Step 1 and click Approve. Back in Claude, the connector shows as connected.
+          </li>
+          <li>
+            <strong>Switch it on in the chat</strong>
+            In any chat, click the plus button, open Connectors, and turn Firecrawl on for that chat. This is the step people forget.
+          </li>
+        </ol>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Connector URL</span>
+          <p>https://mcp.firecrawl.dev/v2/mcp-oauth</p>
+        </div>
+
+        <div class="callout">
+          <p>
+            <strong>In a hurry?</strong> There is a keyless mode. Paste
+            <code>https://mcp.firecrawl.dev/v2/mcp</code> without the oauth suffix and basic search
+            and scrape work with no account, just tighter limits. The account route is better —
+            that's what gets you the thousand pages a month.
+          </p>
+        </div>
+
+        <h2>Step 3 — The prompt</h2>
+        <p>Open a fresh chat with Firecrawl switched on. Fill in the bracketed parts and paste.</p>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Template</span>
+          <p>Find me [ROLE] jobs in [LOCATION] for [X to Y] years of experience in [INDUSTRIES], posted in the last week. Prefer company career pages and skip LinkedIn and Indeed. Put everything in one table: role, company, experience required, location, apply link.</p>
+        </div>
+
+        <p>A filled-in example:</p>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Worked example</span>
+          <p>Find me Project Manager jobs in UAE for 5 to 10 years of experience in tech, banking, AI, digital, ecommerce, government and FMCG, posted last week. Prefer company career pages and skip LinkedIn and Indeed. Put everything in one table: role, company, experience required, location, apply link.</p>
+        </div>
+
+        <p>
+          Claude searches, opens the career portals on Firecrawl's browsers, and returns one table.
+        </p>
+
+        <h3>Then export it</h3>
+        <div class="prompt-box">
+          <span class="prompt-label">Follow-up</span>
+          <p>Export this full table as an Excel file.</p>
+        </div>
+        <p>You get a download with every role, its posting date, and a live apply link.</p>
+
+        <h3>Then match it against your CV</h3>
+        <p>Attach a résumé to the same chat and ask:</p>
+        <div class="prompt-box">
+          <span class="prompt-label">Follow-up</span>
+          <p>Based on my resume, rank these roles by how well I actually fit, and list the skills these companies keep asking for that my resume does not show yet.</p>
+        </div>
+        <p>
+          The second half of that answer is the useful half. It tells you what to add to a CV, not
+          just where to apply.
+        </p>
+
+        <h2>What sits behind a career page</h2>
+        <p>
+          Almost no company builds its own job portal. They rent one. Knowing which system an
+          employer uses tells you how to search it — and this is where most of the speed comes from.
+        </p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant tracking system</th>
+                <th>UAE employers that use it</th>
+                <th>What to notice</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oracle Cloud Recruiting</td>
+                <td>Mashreq, FAB, Aldar, EKFC</td>
+                <td>URL accepts a posting-date filter. Adding a last-7-days parameter cut one bank's 500-job list down to 11.</td>
+              </tr>
+              <tr>
+                <td>Greenhouse</td>
+                <td>Careem and most funded startups</td>
+                <td>Has a public endpoint returning every open role as clean data, including the first published date.</td>
+              </tr>
+              <tr>
+                <td>Phenom / Talentera</td>
+                <td>G42, Majid Al Futtaim, ADCB, Emirates NBD</td>
+                <td>Good search, but many do not publish posting dates at all. Check requisition numbers instead.</td>
+              </tr>
+              <tr>
+                <td>Teamtailor</td>
+                <td>Chalhoub Group</td>
+                <td>Department filters show a live count, so a zero tells you there is nothing open before you click.</td>
+              </tr>
+              <tr>
+                <td>SuccessFactors / Taleo</td>
+                <td>du, Dubai Careers government portal</td>
+                <td>The Dubai government portal has a dedicated Project Management category worth bookmarking.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Four things worth learning the hard way</h2>
+
+        <h3>Empty results are results</h3>
+        <p>
+          One bank posted 11 UAE roles in a week and not one was project management. Another had 20
+          in a month, same outcome. That is an hour of clicking avoided — and more usefully, it says
+          the market is quiet rather than that the search is broken. Ask Claude to report what it
+          checked and found nothing in, not just what it found.
+        </p>
+
+        <h3>Always ask for the source and the date</h3>
+        <p>
+          Some portals publish a posting date, some publish only a closing date, and some publish
+          neither. A table that silently mixes the three is misleading. Ask for a source column so
+          you can see which is which.
+        </p>
+
+        <h3>Check anything that looks too clean</h3>
+        <p>
+          Once, when a page had not loaded properly, the extraction came back with invented
+          listings. Fake companies, plausible dates, perfect formatting. If a result looks
+          suspiciously tidy, open the apply link before you trust it.
+        </p>
+
+        <h3>Career pages only, and mean it</h3>
+        <p>
+          Job boards block scrapers, which is exactly why the prompt says to skip them. Keeping the
+          search on employer sites is both more reliable and where the fresher listings sit anyway.
+        </p>
+
+        <h2>If Firecrawl runs out or struggles</h2>
+        <p>Each of these connects to Claude the same way and runs the same prompts.</p>
+        <ul>
+          <li><strong>Tavily.</strong> The closest like-for-like swap, built for AI agents. Custom connector, no key in the URL.</li>
+          <li><strong>Exa.</strong> Often already listed in Claude's connector directory, so you can enable it without pasting anything. Searches by meaning rather than keywords.</li>
+          <li><strong>Bright Data.</strong> The heavy option for stubborn sites, with structured readers for large platforms. Needs an API key.</li>
+          <li><strong>Jina AI.</strong> A lightweight reader. Best when you already have the links and just want them read cleanly.</li>
+        </ul>
+
+        <p>
+          That is the whole thing. One connector, one free account, one prompt you rerun each
+          morning. If it helps you, pass it to someone else who is job hunting.
+        </p>
+
+        <div class="article-foot">
+          <a class="btn btn-primary" href="../assets/playbook/Stop-Scrolling-Job-Boards.docx" download>Download as Word doc ↓</a>
+          <a class="btn btn-ghost" href="risk-radar.html">Next playbook →</a>
+          <a class="btn btn-ghost" href="../index.html#playbook">All playbooks</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vishesh Mahadik</span>
+      <span>Program &amp; Project Manager · AI Platform Delivery · Dubai, UAE</span>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

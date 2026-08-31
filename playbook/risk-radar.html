@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build an AI Risk Dashboard — Vishesh Mahadik</title>
+  <meta name="description" content="How Risk Radar was built in four prompts — turning a standard project status report into RAG status, risk type, and a recommended next action per workstream." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1220'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23e8b04b' font-family='Georgia'>VM</text></svg>" />
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">VM</span>
+        <span class="brand-text">
+          <strong>Vishesh Mahadik</strong>
+          <small>Program &amp; Project Manager</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#playbook" class="active">AI Playbook</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="article-wrap">
+        <a class="back-link" href="../index.html#playbook">← All playbooks</a>
+        <h1>Build an AI Risk Dashboard in Four Prompts</h1>
+        <p class="article-standfirst">
+          How Risk Radar turns a standard project status report into an at-a-glance risk view —
+          RAG status, risk type, rationale, and a recommended next action for every workstream.
+        </p>
+        <div class="article-meta">
+          <span class="playbook-tag">Ship it</span>
+          <span>7 min read</span>
+          <span>·</span>
+          <span>Next.js on Vercel</span>
+          <span>·</span>
+          <span>No API key at runtime</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-wrap">
+
+        <p class="article-lead">
+          Every program manager has the same Monday problem: a status report lands, it is long, and
+          the thing that will hurt you in three weeks is buried on page four. Risk Radar is a
+          lightweight dashboard that reads a standard status report and tells you where to look
+          first.
+        </p>
+
+        <p>
+          I took a public Smartsheet project-status template, extracted its components, milestones,
+          and roadblocks, and used Claude (Sonnet 4.6) to assess each workstream — assigning a RAG
+          status, a risk type, a one-line rationale, and a recommended next action. The results are
+          precomputed and shipped as static data, so the Next.js app deploys to Vercel with no API
+          key and no backend.
+        </p>
+        <p>
+          The dashboard surfaces an executive summary, workstream risks, dependencies, and blockers
+          — helping a program manager spot what needs attention fastest.
+        </p>
+
+        <div class="article-foot" style="margin-top: 8px; padding-top: 0; border-top: none;">
+          <a class="btn btn-primary" href="https://risk-radar-omega.vercel.app" target="_blank" rel="noopener">See the live dashboard ↗</a>
+        </div>
+
+        <h2>What it produces</h2>
+        <ul>
+          <li><strong>Executive summary</strong> — overall RAG status and a plain-language read on where the program stands.</li>
+          <li><strong>Workstream risk assessment</strong> — per workstream: status, risk type, the reason behind it, and the next action to take.</li>
+          <li><strong>Dependencies</strong> — cross-team and external dependencies that gate upcoming milestones, with owners and due dates.</li>
+          <li><strong>Blockers</strong> — active risks and roadblocks, with severity and the mitigation in flight.</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>Why precompute the assessments?</strong> Bundling Claude's output as static data
+            means the deployed app needs no API key, no server, and no runtime cost — and it can
+            never fail in front of an audience because of a rate limit. You re-run the analysis when
+            the data changes, not when someone loads the page.
+          </p>
+        </div>
+
+        <h2>What you need</h2>
+        <ul>
+          <li>A <strong>project status report</strong> to work from. A public template is fine — I used the Smartsheet IC Project Status Report template.</li>
+          <li><strong>Claude Code</strong>, or any AI coding assistant that can read files and write a project.</li>
+          <li>Free <strong>GitHub</strong> and <strong>Vercel</strong> accounts, connected to each other.</li>
+        </ul>
+
+        <h2>The four prompts</h2>
+        <p>
+          This is the entire AI workflow. Each prompt builds on the last — note that none of them
+          describe how to write the code, only what the result needs to do.
+        </p>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Prompt 1 · Make it work</span>
+          <p>Build a "Risk Radar" web app: read the project workstream updates from the Smartsheet status report, and for each workstream use Claude (Sonnet 4.6) to return a RAG status, risk type, a one-line reason, and a recommended next action. Show a colour-coded table with a "Re-run Analysis" button — and check the actual structure of the file first.</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Prompt 2 · Make it deployable</span>
+          <p>Rebuild it on Next.js for Vercel as a static app — statically process the Claude output so it needs no API key at runtime. No Python.</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Prompt 3 · Make it complete</span>
+          <p>Use shadcn/ui. Add a Dependencies table, a Blockers table, and an Executive Summary card, and remove the legend above the table.</p>
+        </div>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Prompt 4 · Make it yours</span>
+          <p>Brand it and add my details — name, role, phone, and email.</p>
+        </div>
+
+        <h2>Why those four, in that order</h2>
+        <ol class="steps">
+          <li>
+            <strong>Prove the logic before the polish</strong>
+            The first prompt is about one thing: can the model read a real status report and produce a defensible risk assessment? Everything else is wasted if that fails. Note the last clause — <em>check the actual structure of the file first</em>. Without it, an assistant will happily invent a schema and build against columns that don't exist.
+          </li>
+          <li>
+            <strong>Fix the architecture early</strong>
+            Moving to a static Next.js build was a deliberate constraint, not a preference. It removed the API key, the backend, and the runtime failure modes in one step. Constraints like "no Python" and "no API key at runtime" are worth stating explicitly — they close off paths you don't want.
+          </li>
+          <li>
+            <strong>Add the parts a PM actually reads</strong>
+            A RAG table alone is not a program view. Dependencies and blockers are where the real conversation happens, and the executive summary is what gets pasted into a steering deck. Removing the legend was a small call: if the colours need explaining, they aren't working.
+          </li>
+          <li>
+            <strong>Make it presentable last</strong>
+            Branding is cheap to change and worthless if the substance is wrong. Do it once the thing works.
+          </li>
+        </ol>
+
+        <h2>What this took from me, and what it didn't</h2>
+        <p>
+          It did not take engineering support, and it did not take writing code. What it took was
+          the ordinary work of specifying a deliverable: knowing what a risk assessment has to
+          contain to be trusted, knowing that a dashboard without dependencies is decorative, and
+          knowing when the output was actually finished.
+        </p>
+        <p>
+          That is the part worth noticing. The model can build the thing. Deciding what a good
+          version of the thing looks like — and being willing to reject a plausible-looking first
+          draft — is still the job.
+        </p>
+
+        <div class="callout">
+          <p>
+            <strong>One caution.</strong> An AI-generated risk assessment is a first pass, not a
+            verdict. Read every rationale before it reaches a steering committee — the model is
+            summarising what the report says, and it cannot know what you know from the room.
+          </p>
+        </div>
+
+        <h2>Try it yourself</h2>
+        <p>
+          Start with any status report you already produce. Run prompt one against it, then judge
+          the output the way you would judge a new analyst's first attempt: is the reasoning sound,
+          would you defend it, and is the recommended action the one you would have taken? Adjust
+          the prompt until the answer is yes, then move on to deployment.
+        </p>
+
+        <div class="article-foot">
+          <p class="article-foot-note">
+            Risk Radar is live and runs on the public sample dataset — no sign-in needed.
+          </p>
+          <a class="btn btn-primary" href="https://risk-radar-omega.vercel.app" target="_blank" rel="noopener">View live demo ↗</a>
+          <a class="btn btn-ghost" href="build-your-portfolio.html">Next playbook →</a>
+          <a class="btn btn-ghost" href="../index.html#playbook">All playbooks</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vishesh Mahadik</span>
+      <span>Program &amp; Project Manager · AI Platform Delivery · Dubai, UAE</span>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

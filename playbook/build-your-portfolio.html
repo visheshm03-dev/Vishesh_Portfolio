@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Own AI-Generated Portfolio — Vishesh Mahadik</title>
+  <meta name="description" content="Turn a résumé into a live portfolio site using an AI coding assistant, GitHub, and Vercel. No coding experience required — you act as the project manager." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1220'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='%23e8b04b' font-family='Georgia'>VM</text></svg>" />
+</head>
+<body>
+
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">VM</span>
+        <span class="brand-text">
+          <strong>Vishesh Mahadik</strong>
+          <small>Program &amp; Project Manager</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#playbook" class="active">AI Playbook</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="../index.html#contact">Get in touch</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="article-hero">
+      <div class="article-wrap">
+        <a class="back-link" href="../index.html#playbook">← All playbooks</a>
+        <h1>Build Your Own AI-Generated Portfolio</h1>
+        <p class="article-standfirst">
+          A step-by-step guide to turning a résumé into a live portfolio site using an AI coding
+          assistant, GitHub, and Vercel.
+        </p>
+        <div class="article-meta">
+          <span class="playbook-tag">Build</span>
+          <span>8 min read</span>
+          <span>·</span>
+          <span>No coding experience required</span>
+          <span>·</span>
+          <span>Total time: 1–2 hours</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="article-wrap">
+
+        <p class="article-lead">
+          This guide walks you through turning a résumé into a live, working portfolio website —
+          using an AI coding assistant to do the actual building, while you act as the project
+          manager: setting requirements, reviewing output, and approving each step. You don't need
+          to know how to code. You need to know how to give clear direction and review work — skills
+          most professionals already have.
+        </p>
+
+        <h2>What you'll need</h2>
+        <ul>
+          <li>A <strong>résumé or CV</strong> (Word, PDF, or plain text) — this is your source of truth for content.</li>
+          <li>A <strong>reference portfolio site</strong> you like the look of. Optional, but it gives your AI assistant a design target.</li>
+          <li>A <strong>professional headshot</strong> — optional; a text monogram works too.</li>
+          <li>A free <strong>GitHub</strong> account — this hosts your code.</li>
+          <li>A free <strong>Vercel</strong> account — this hosts your live website. Sign up using your GitHub account so the two connect automatically.</li>
+          <li>Access to an <strong>AI coding assistant</strong>. I used Claude Code, but the same steps work with any AI tool that can write and edit files.</li>
+        </ul>
+
+        <h2>Step 1 — Gather your inputs</h2>
+        <p>Before writing a single prompt, collect the raw material:</p>
+        <ol>
+          <li>Export or locate your résumé file.</li>
+          <li>Find one or two portfolio sites whose layout and sections you'd like to borrow — structure only, never their text or images.</li>
+          <li>Pick a headshot, or decide you'll use an initials-based placeholder.</li>
+          <li>If you want a writing or insights section, gather links to anything you've published.</li>
+        </ol>
+        <p>The better organised your inputs, the less back-and-forth you'll need.</p>
+
+        <h2>Step 2 — Write your brief</h2>
+        <p>
+          Treat this like writing a one-paragraph project brief for a new hire. Open your AI
+          assistant in a new empty folder and describe what you want in plain language:
+        </p>
+
+        <div class="prompt-box">
+          <span class="prompt-label">Prompt</span>
+          <p>Refer to this portfolio [link to reference site]. I want to build a similar portfolio for myself based on the résumé I'm attaching. Keep the same sections as the reference site, but use the content from my résumé. If any information seems missing, ask me for it instead of guessing. Deploy-ready for Vercel, and set it up as its own separate repo.</p>
+        </div>
+
+        <p>Two details matter here:</p>
+        <ul>
+          <li>
+            <strong>Tell it to ask you rather than guess.</strong> This is the single most important
+            instruction in the whole process — it prevents the AI from inventing stats, job titles,
+            or accomplishments that aren't true.
+          </li>
+          <li>
+            <strong>Tell it to keep the project self-contained</strong> in its own folder and repo,
+            especially if you're already working inside another project.
+          </li>
+        </ul>
+
+        <h2>Step 3 — Answer its questions</h2>
+        <p>A good AI assistant will pause and ask before filling gaps. Expect questions like:</p>
+        <ul>
+          <li>"Your résumé doesn't list a LinkedIn URL — do you have one to include?"</li>
+          <li>"There's no photo in your résumé — do you have a headshot, or should I use a monogram?"</li>
+          <li>"The reference site has a key-metrics band — what numbers should I feature for you?"</li>
+        </ul>
+        <p>
+          Answer honestly and specifically. If you don't have something — a photo, a metric, a
+          published article — say so. A well-built site handles a missing section gracefully; it
+          does not need filler.
+        </p>
+
+        <h2>Step 4 — Let it build, then review like a PM</h2>
+        <p>
+          Once you've answered its questions, the assistant generates the site — typically plain
+          HTML, CSS, and JavaScript, which needs no build tooling and is easy for any host to serve.
+        </p>
+        <p>Your job now shifts from requirements-giver to reviewer:</p>
+        <ul>
+          <li>Open the site locally and read every section against your résumé. Check dates, titles, and figures for accuracy.</li>
+          <li>Click through navigation, buttons, and any filters to confirm they work.</li>
+          <li>Check the mobile view — resize the window, or ask the assistant to simulate a phone screen.</li>
+          <li>Ask for changes the way you would with a human collaborator: "Move the metrics band above the projects section." "Make the accent colour blue instead of gold." "Shorten the About paragraph."</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>This review loop is a UAT cycle.</strong> Build, check, adjust — the same rhythm
+            as any delivery project. Don't skip it just because the output looks polished.
+          </p>
+        </div>
+
+        <h2>Step 5 — Push to GitHub</h2>
+        <ol class="steps">
+          <li>
+            <strong>Create an empty repository</strong>
+            Go to github.com/new. Leave every checkbox unticked — no README, no .gitignore. The repo must be empty.
+          </li>
+          <li>
+            <strong>Hand the URL to your assistant</strong>
+            Give it the repository URL and ask it to push your code there.
+          </li>
+          <li>
+            <strong>Confirm the files landed</strong>
+            Open the repo in your browser and check the files are actually there.
+          </li>
+        </ol>
+        <p>
+          Prefer to do it yourself? GitHub Desktop lets you add a local folder and click
+          <strong>Publish repository</strong> without touching a command line.
+        </p>
+
+        <h2>Step 6 — Deploy on Vercel</h2>
+        <ol class="steps">
+          <li>
+            <strong>Import the repo</strong>
+            Go to vercel.com/new and find the repository you just created under "Import Git Repository."
+          </li>
+          <li>
+            <strong>Leave the settings alone</strong>
+            For a plain HTML/CSS/JS site, no build command or output directory is needed.
+          </li>
+          <li>
+            <strong>Deploy</strong>
+            Within about a minute you'll have a live URL such as <code>yourname.vercel.app</code>.
+          </li>
+          <li>
+            <strong>Optional: tidy the domain</strong>
+            Under Project → Settings → Domains you can attach a custom domain or a cleaner subdomain.
+          </li>
+        </ol>
+        <p>
+          From here on, every push to your repository's <code>main</code> branch redeploys the live
+          site automatically. No manual re-uploading, ever.
+        </p>
+
+        <h2>Tips for better results</h2>
+        <ul>
+          <li>Be specific about which sections to keep or drop — don't assume the AI knows which parts of a reference site are optional.</li>
+          <li>If a section doesn't apply to you, say so explicitly rather than leaving it ambiguous, or you'll get a section built around guesses.</li>
+          <li>Ask for a design system, not just a page. "Use one accent colour consistently" produces more coherent results than describing each section separately.</li>
+          <li>Treat every AI output as a first draft. The value you add is judgment: what's accurate, what's on-brand, what's actually worth including.</li>
+          <li>Keep your résumé and source links handy throughout — you'll be asked to verify details more than once.</li>
+        </ul>
+
+        <h2>Why this works</h2>
+        <p>
+          Building software with an AI assistant rewards the same instincts good project managers
+          already have: clear requirements, tight feedback loops, insistence on evidence over
+          assumption, and a bias toward shipping something real rather than something perfect.
+        </p>
+        <p>
+          The AI can write the code. It cannot decide what's true about your career, what's worth
+          highlighting, or when something is actually done. That is still the job of the person
+          directing the work.
+        </p>
+
+        <div class="article-foot">
+          <p class="article-foot-note">The site you're reading this on was built exactly this way.</p>
+          <a class="btn btn-primary" href="../assets/playbook/Build-Your-Own-AI-Portfolio-Guide.docx" download>Download as Word doc ↓</a>
+          <a class="btn btn-ghost" href="job-search-with-ai.html">Next playbook →</a>
+          <a class="btn btn-ghost" href="../index.html#playbook">All playbooks</a>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Vishesh Mahadik</span>
+      <span>Program &amp; Project Manager · AI Platform Delivery · Dubai, UAE</span>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

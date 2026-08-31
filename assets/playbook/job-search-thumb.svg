@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Scattered career pages consolidated into a single results table">
+  <defs>
+    <linearGradient id="jBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f8"/>
+      <stop offset="1" stop-color="#dde5f1"/>
+    </linearGradient>
+    <filter id="jShadow" x="-14%" y="-14%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1b2740" flood-opacity="0.16"/>
+    </filter>
+    <filter id="jShadowSm" x="-18%" y="-18%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#1b2740" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#jBg)"/>
+
+  <!-- Scattered career pages (messy input) -->
+  <g filter="url(#jShadowSm)">
+    <g transform="rotate(-7 195 190)">
+      <rect x="88" y="128" width="214" height="124" rx="12" fill="#ffffff"/>
+      <rect x="110" y="150" width="58" height="10" rx="5" fill="#16233c"/>
+      <rect x="110" y="176" width="160" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="110" y="196" width="128" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="110" y="216" width="146" height="9" rx="4.5" fill="#d7dfec"/>
+    </g>
+    <g transform="rotate(5 195 345)">
+      <rect x="76" y="283" width="214" height="124" rx="12" fill="#ffffff"/>
+      <rect x="98" y="305" width="70" height="10" rx="5" fill="#16233c"/>
+      <rect x="98" y="331" width="146" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="98" y="351" width="164" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="98" y="371" width="118" height="9" rx="4.5" fill="#d7dfec"/>
+    </g>
+    <g transform="rotate(-4 195 500)">
+      <rect x="92" y="438" width="214" height="124" rx="12" fill="#ffffff"/>
+      <rect x="114" y="460" width="54" height="10" rx="5" fill="#16233c"/>
+      <rect x="114" y="486" width="154" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="114" y="506" width="122" height="9" rx="4.5" fill="#d7dfec"/>
+      <rect x="114" y="526" width="140" height="9" rx="4.5" fill="#d7dfec"/>
+    </g>
+  </g>
+
+  <!-- Gold consolidating arrow -->
+  <g stroke="#e8b04b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M336 345 H404"/>
+    <path d="M388 327 L408 345 L388 363"/>
+  </g>
+
+  <!-- Clean results table (the output) -->
+  <g filter="url(#jShadow)">
+    <rect x="442" y="104" width="670" height="468" rx="18" fill="#ffffff"/>
+  </g>
+
+  <!-- Table header band -->
+  <path d="M442 122a18 18 0 0 1 18-18h634a18 18 0 0 1 18 18v52H442z" fill="#fdf6e8"/>
+  <rect x="474" y="130" width="150" height="14" rx="7" fill="#16233c"/>
+  <rect x="474" y="154" width="96" height="9" rx="4.5" fill="#b9c5d8"/>
+  <rect x="946" y="128" width="134" height="34" rx="17" fill="#e8b04b"/>
+  <line x1="442" y1="174" x2="1112" y2="174" stroke="#efe2c8" stroke-width="2"/>
+
+  <!-- Column labels -->
+  <g fill="#c99a34">
+    <rect x="474" y="204" width="78" height="9" rx="4.5"/>
+    <rect x="620" y="204" width="70" height="9" rx="4.5"/>
+    <rect x="762" y="204" width="62" height="9" rx="4.5"/>
+    <rect x="906" y="204" width="86" height="9" rx="4.5"/>
+  </g>
+  <line x1="474" y1="230" x2="1080" y2="230" stroke="#e4eaf3" stroke-width="2"/>
+
+  <!-- Rows -->
+  <g>
+    <rect x="474" y="256" width="104" height="11" rx="5.5" fill="#16233c" opacity="0.72"/>
+    <rect x="620" y="256" width="88" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="762" y="256" width="56" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="906" y="251" width="104" height="21" rx="10.5" fill="#e8b04b" opacity="0.30"/>
+    <line x1="474" y1="292" x2="1080" y2="292" stroke="#eef2f8" stroke-width="2"/>
+
+    <rect x="474" y="318" width="122" height="11" rx="5.5" fill="#16233c" opacity="0.72"/>
+    <rect x="620" y="318" width="74" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="762" y="318" width="64" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="906" y="313" width="104" height="21" rx="10.5" fill="#e8b04b" opacity="0.30"/>
+    <line x1="474" y1="354" x2="1080" y2="354" stroke="#eef2f8" stroke-width="2"/>
+
+    <rect x="474" y="380" width="94" height="11" rx="5.5" fill="#16233c" opacity="0.72"/>
+    <rect x="620" y="380" width="98" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="762" y="380" width="48" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="906" y="375" width="104" height="21" rx="10.5" fill="#e8b04b" opacity="0.30"/>
+    <line x1="474" y1="416" x2="1080" y2="416" stroke="#eef2f8" stroke-width="2"/>
+
+    <rect x="474" y="442" width="112" height="11" rx="5.5" fill="#16233c" opacity="0.72"/>
+    <rect x="620" y="442" width="80" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="762" y="442" width="60" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="906" y="437" width="104" height="21" rx="10.5" fill="#e8b04b" opacity="0.30"/>
+    <line x1="474" y1="478" x2="1080" y2="478" stroke="#eef2f8" stroke-width="2"/>
+
+    <rect x="474" y="504" width="100" height="11" rx="5.5" fill="#16233c" opacity="0.72"/>
+    <rect x="620" y="504" width="92" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="762" y="504" width="52" height="11" rx="5.5" fill="#d3dceb"/>
+    <rect x="906" y="499" width="104" height="21" rx="10.5" fill="#e8b04b" opacity="0.30"/>
+  </g>
+
+  <!-- Magnifier -->
+  <g transform="translate(1096 556)" stroke="#e8b04b" stroke-width="9" fill="#ffffff" stroke-linecap="round">
+    <circle cx="0" cy="0" r="34"/>
+    <path d="M25 25 L52 52" fill="none"/>
+  </g>
+</svg>

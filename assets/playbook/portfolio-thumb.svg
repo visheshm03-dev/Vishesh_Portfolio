@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="A portfolio website laid out in a browser window">
+  <defs>
+    <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f8"/>
+      <stop offset="1" stop-color="#dde5f1"/>
+    </linearGradient>
+    <filter id="pShadow" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1b2740" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#pBg)"/>
+
+  <!-- Browser window -->
+  <g filter="url(#pShadow)">
+    <rect x="120" y="88" width="960" height="500" rx="18" fill="#ffffff"/>
+  </g>
+
+  <!-- Title bar -->
+  <circle cx="160" cy="119" r="7" fill="#e8b04b"/>
+  <circle cx="184" cy="119" r="7" fill="#dbe2ed"/>
+  <circle cx="208" cy="119" r="7" fill="#dbe2ed"/>
+  <rect x="248" y="108" width="320" height="22" rx="11" fill="#eff3f9"/>
+  <line x1="120" y1="150" x2="1080" y2="150" stroke="#e7ecf4" stroke-width="2"/>
+
+  <!-- Hero: headline + copy + buttons -->
+  <rect x="170" y="198" width="308" height="22" rx="11" fill="#16233c"/>
+  <rect x="170" y="232" width="216" height="22" rx="11" fill="#e8b04b"/>
+
+  <rect x="170" y="286" width="366" height="12" rx="6" fill="#ccd6e5"/>
+  <rect x="170" y="310" width="322" height="12" rx="6" fill="#ccd6e5"/>
+  <rect x="170" y="334" width="344" height="12" rx="6" fill="#ccd6e5"/>
+
+  <rect x="170" y="376" width="142" height="40" rx="20" fill="#e8b04b"/>
+  <rect x="328" y="376" width="122" height="40" rx="20" fill="none" stroke="#c6d0df" stroke-width="2"/>
+
+  <!-- Portrait panel -->
+  <rect x="700" y="194" width="252" height="222" rx="14" fill="#f1f5fa" stroke="#e2e8f2" stroke-width="2"/>
+  <circle cx="826" cy="272" r="41" fill="#c9d5e5"/>
+  <path d="M764 400c0-34 28-62 62-62s62 28 62 62z" fill="#c9d5e5"/>
+
+  <!-- Card row -->
+  <g>
+    <rect x="170" y="452" width="273" height="100" rx="12" fill="#f7f9fc" stroke="#e7ecf4" stroke-width="2"/>
+    <rect x="194" y="476" width="46" height="9" rx="4.5" fill="#e8b04b"/>
+    <rect x="194" y="500" width="180" height="9" rx="4.5" fill="#d3dceb"/>
+    <rect x="194" y="518" width="140" height="9" rx="4.5" fill="#d3dceb"/>
+
+    <rect x="463" y="452" width="273" height="100" rx="12" fill="#f7f9fc" stroke="#e7ecf4" stroke-width="2"/>
+    <rect x="487" y="476" width="46" height="9" rx="4.5" fill="#e8b04b"/>
+    <rect x="487" y="500" width="180" height="9" rx="4.5" fill="#d3dceb"/>
+    <rect x="487" y="518" width="156" height="9" rx="4.5" fill="#d3dceb"/>
+
+    <rect x="756" y="452" width="273" height="100" rx="12" fill="#f7f9fc" stroke="#e7ecf4" stroke-width="2"/>
+    <rect x="780" y="476" width="46" height="9" rx="4.5" fill="#e8b04b"/>
+    <rect x="780" y="500" width="180" height="9" rx="4.5" fill="#d3dceb"/>
+    <rect x="780" y="518" width="124" height="9" rx="4.5" fill="#d3dceb"/>
+  </g>
+
+  <!-- Gold sparkles -->
+  <g transform="translate(1064 96)" fill="#e8b04b">
+    <path d="M0 -34 L8.5 -8.5 L34 0 L8.5 8.5 L0 34 L-8.5 8.5 L-34 0 L-8.5 -8.5 Z"/>
+  </g>
+  <g transform="translate(1122 168)" fill="#e8b04b" opacity="0.65">
+    <path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z"/>
+  </g>
+</svg>
